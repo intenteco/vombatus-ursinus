@@ -1,0 +1,37 @@
+@prefix ecopunk: <https://ecopunk.org/ontology/biosphere#> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ecopunk.org/entity/taxa/vombatus-ursinus>
+    a ecopunk:TaxonEmbodiment , dwc:Taxon ;
+    dwc:scientificName "Vombatus ursinus (Shaw, 1800)" ;
+    dwc:vernacularName "Bare-Nosed Wombat" ;
+    dwc:family "Vombatidae" ;
+    dwc:order "Diprotodontia" ;
+    dwc:taxonConceptID <https://biodiversity.org.au/afd/taxa/66d42847-c556-4fa3-902c-a91d9f517286> ;
+    ecopunk:gbifUsageKey "2440301"^^xsd:integer ;
+    ecopunk:alaOccurrenceCount "145446"^^xsd:integer ;
+    ecopunk:domesticationStatus "wild_indigenous" ;
+    ecopunk:adultHeightM "0.42"^^xsd:double ;
+    ecopunk:adultLengthM "0.98"^^xsd:double ;
+    ecopunk:adultMassKg "28.0"^^xsd:double ;
+    ecopunk:coreBodyTempC "35.5"^^xsd:double ;
+    ecopunk:basalMetabolicRateW "24.0"^^xsd:double ;
+    prov:wasDerivedFrom <https://biodiversity.org.au/afd/taxa/66d42847-c556-4fa3-902c-a91d9f517286> .
+
+<https://ecopunk.org/entity/taxa/vombatus-ursinus> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/poa-labillardierei> .
+<https://ecopunk.org/entity/taxa/vombatus-ursinus> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/microlaena-stipoides> .
+<https://ecopunk.org/entity/taxa/vombatus-ursinus> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/themeda-triandra> .
+<https://ecopunk.org/entity/taxa/vombatus-ursinus> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/lomandra-longifolia> .
+
+
+{
+    ?animal ecopunk:taxon <https://ecopunk.org/entity/taxa/vombatus-ursinus> ;
+            ecopunk:grazesTarget ?plant .
+    ?plant ecopunk:taxon ?plantTaxon .
+    <https://ecopunk.org/entity/taxa/vombatus-ursinus> ecopunk:canGrazeTaxon ?plantTaxon .
+} => {
+    ?animal ecopunk:activatesMorph <https://ecopunk.org/entity/taxa/vombatus-ursinus#morph_forage_graze_posture> .
+    ?plant ecopunk:receivesDefoliationImpulse "0.18"^^xsd:double .
+} .
